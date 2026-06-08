@@ -1,0 +1,14 @@
+{
+    "parent" : "Lambda_b0",
+    "daughters" : ["p+", "mu-", "anti-nu_mu"],
+    "do_conjugate_decay" : [ true, true, true, true ],
+    "models" : ["Lb2Baryonlnu"],
+    "parameters" : [["1.0", "1.0", "1.0", "1.0"]],
+    "extras" : ["noFSR"],
+    "events" : 10000,
+    "histograms" : [
+	{"variable" : "massSq", "title" : "q2", "d1" : 2, "d2" : 3, "nbins" : 100, "xmin" : 0.0, "xmax" : 22.0},
+	{"variable" : "cosHel", "title" : "cosTheta", "d1" : 1, "d2" : 2, "nbins" : 100, "xmin" : -1.0, "xmax" : 1.0}
+    ],
+    "outfile" : "Lb2Baryonlnu__Lb_pmunu.root"
+}

@@ -1,0 +1,5 @@
+#turn off fsr to avoid the issue of random extra gammas..
+noFSR
+
+End
+

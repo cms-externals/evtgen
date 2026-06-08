@@ -1,0 +1,28 @@
+{
+    "parent" : "Upsilon(4S)",
+    "daughters" : ["B+", "B-"],
+    "grand_daughters" : [["Xsu", "gamma"], ["anti-Xsu","gamma"]],
+    "models" : ["VSS", "BTOXSGAMMA", "BTOXSGAMMA"],
+    "parameters" : [[], ["3"], ["4"]],
+    "extras" : ["noFSR"],
+    "do_conjugate_decay" : [false, true, true],
+    "events" : 10000,
+    "histograms" : [
+        {"variable" : "prob", "title" : "Prob(VSS)", "d1" : 0, "d2" : 0, "nbins" : 100, "xmin" : 0.0, "xmax" : 1.0},
+        {"variable" : "prob_daug1", "title" : "Prob(BTOXSGAMMA)", "d1" : 0, "d2" : 0, "nbins" : 100, "xmin" : 0.0, "xmax" : 1.0},
+        {"variable" : "prob_daug2", "title" : "Prob(BTOXSGAMMA)", "d1" : 0, "d2" : 0, "nbins" : 100, "xmin" : 0.0, "xmax" : 1.0},
+        {"variable" : "mass_daug1", "title" : "m(Xsd) from B1", "d1" : 1, "d2" : 0, "nbins" : 4, "xmin" : 1.9, "xmax" : 2.1},
+        {"variable" : "p_daug1", "title" : "p(Xsd) from B1", "d1" : 1, "d2" : 0, "nbins" : 4, "xmin" : 2.0, "xmax" : 2.4},
+        {"variable" : "phi_daug1", "title" : "phi(Xsd) from B1", "d1" : 1, "d2" : 0, "nbins" : 50, "xmin" : -180, "xmax" : 180.0},
+        {"variable" : "p_daug1", "title" : "p(gamma) from B1", "d1" : 2, "d2" : 0, "nbins" : 4, "xmin" : 2.0, "xmax" : 2.4},
+        {"variable" : "phi_daug1", "title" : "phi(gamma) from B1", "d1" : 2, "d2" : 0, "nbins" : 50, "xmin" : -180, "xmax" : 180.0},
+        {"variable" : "cosTheta_daug1", "title" : "cosTheta(gamma) from B1", "d1" : 2, "d2" : 0, "nbins" : 50, "xmin" : -1.0, "xmax" : 1.0},
+        {"variable" : "mass_daug2", "title" : "m(Xsd) from B2", "d1" : 1, "d2" : 0, "nbins" : 100, "xmin" : 0.5, "xmax" : 3.5},
+        {"variable" : "p_daug2", "title" : "p(Xsd) from B2", "d1" : 1, "d2" : 0, "nbins" : 50, "xmin" : 1.5, "xmax" : 2.8},
+        {"variable" : "phi_daug2", "title" : "phi(Xsd) from B2", "d1" : 1, "d2" : 0, "nbins" : 50, "xmin" : -180, "xmax" : 180.0},
+        {"variable" : "p_daug2", "title" : "p(gamma) from B2", "d1" : 2, "d2" : 0, "nbins" : 50, "xmin" : 1.6, "xmax" : 2.8},
+        {"variable" : "phi_daug2", "title" : "phi(gamma) from B2", "d1" : 2, "d2" : 0, "nbins" : 50, "xmin" : -180, "xmax" : 180.0},
+        {"variable" : "cosTheta_daug2", "title" : "cosTheta(gamma) from B2", "d1" : 2, "d2" : 0, "nbins" : 50, "xmin" : -1.0, "xmax" : 1.0}
+    ],
+    "outfile" : "VSS=BTOXSGAMMA=BTOXSGAMMA__Upsilon4S_BpBm_Xsugamma,Xsugamma.root"
+}

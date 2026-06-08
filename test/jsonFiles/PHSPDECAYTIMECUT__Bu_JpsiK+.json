@@ -1,0 +1,13 @@
+{
+    "parent" : "B+",
+    "daughters" : ["J/psi", "K+"],
+    "do_conjugate_decay" : [ true, false, true ],
+    "models" : ["PHSPDECAYTIMECUT"],
+    "parameters" : [["0.4"]],
+    "extras" : ["noFSR"],
+    "events" : 10000,
+    "histograms" : [
+  {"variable" : "lifetime", "title" : "tau", "d1" : 0, "d2" : 0, "nbins" : 100, "xmin" : 0.0, "xmax" : 10.0}
+    ],
+    "outfile" : "PHSPDECAYTIMECUT__Bu_JpsiK+.root"
+}

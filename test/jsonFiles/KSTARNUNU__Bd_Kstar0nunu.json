@@ -1,0 +1,15 @@
+{
+    "parent" : "B0",
+    "daughters" : ["K*0","nu_e","anti-nu_e"],
+    "models" : ["KSTARNUNU"],
+    "parameters" : [[]],
+    "extras" : ["Define dm_incohMix_B0 0.0", "noFSR"],
+    "events" : 10000,
+    "histograms" : [
+	{"variable" : "prob", "title" : "prob", "d1" : 0, "d2" : 0, "nbins" : 100, "xmin" : 0.0, "xmax" : 1.0},
+        {"variable" : "massSq", "title" : "q2", "d1" : 2, "d2" : 3, "nbins" : 100, "xmin" : 0.0, "xmax" : 25.0},
+        {"variable" : "E", "title" : "E(nu_e)", "d1" : 2, "d2" : 0, "nbins" : 100, "xmin" : 0.0, "xmax" : 3.0},
+        {"variable" : "totE_over_Mparent", "title" : "E(nu_e + anti-nu_e)/M(B)", "d1" : 2, "d2" : 3, "nbins" : 100, "xmin" : 0.4, "xmax" : 0.9}
+    ],
+    "outfile" : "KSTARNUNU__Bd_Kstar0nunu.root"
+}

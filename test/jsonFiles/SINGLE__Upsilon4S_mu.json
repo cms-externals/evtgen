@@ -1,0 +1,16 @@
+{
+    "parent" : "Upsilon(4S)",
+    "daughters" : ["mu+"],
+    "models" : ["SINGLE"],
+    "parameters" : [["0.5", "1.0", "-0.8", "0.5", "0.0", "6.2832"]],
+    "extras" : ["noFSR"],
+    "events" : 100000,
+    "histograms" : [
+        {"variable" : "parMass", "title" : "m(Upsilon4S)", "d1" : 0, "d2" : 0, "nbins" : 100, "xmin" : 10.0, "xmax" : 11.0},
+	{"variable" : "mass", "title" : "m(mu+)", "d1" : 1, "d2" : 0, "nbins" : 100, "xmin" : 0.05, "xmax" : 0.15},
+        {"variable" : "p", "title" : "p(mu+)", "d1" : 1, "d2" : 0, "nbins" : 100, "xmin" : 0.4, "xmax" : 1.1},
+        {"variable" : "cosTheta", "title" : "cosTheta(mu+)", "d1" : 1, "d2" : 0, "nbins" : 100, "xmin" : -1.0, "xmax" : 1.0},
+        {"variable" : "phi", "title" : "phi(mu+)", "d1" : 1, "d2" : 0, "nbins" : 100, "xmin" : -180.0, "xmax" : 180.0}
+    ],
+    "outfile" : "SINGLE__Upsilon4S_mu.root"
+}

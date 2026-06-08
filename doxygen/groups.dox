@@ -1,0 +1,44 @@
+/**
+ *
+ * @defgroup EvtGen EvtGen
+ *   This is the group of EvtGen code.
+ * 
+ * @defgroup EvtGenBase EvtGen core library
+ *   @ingroup EvtGen
+ *   This is the category for core part of the code
+ *
+ * @defgroup EvtGenModels EvtGen decay models
+ *   @ingroup EvtGen
+ *   This is the category of decay models
+ *
+ * @defgroup modelsScalarVectorTensor Decay models for scalar, vector and tensor particles
+ *   @ingroup EvtGenModels
+ *
+ * @defgroup modelsSemileptonic Decay models for semileptonic decays
+ *   @ingroup EvtGenModels
+ *
+ * @defgroup modelsLeptonic Decay models for leptonic decays
+ *   @ingroup EvtGenModels
+ *
+ * @defgroup modelsCPV Decay models with CP violation
+ *   @ingroup EvtGenModels
+ *
+ * @defgroup modelsDalitz Decay models for Dalitz decays and multibody amplitude models
+ *   @ingroup EvtGenModels
+ *
+ * @defgroup modelsBaryonic Decay models for baryonic decays
+ *   @ingroup EvtGenModels
+ *
+ * @defgroup modelsInclusive Decay models for inclusive B --> Xs decays
+ *   @ingroup EvtGenModels
+ *
+ * @defgroup modelsBc Decay models for Bc+ decays
+ *   @ingroup EvtGenModels
+ *
+ * @defgroup modelsOther Other decay models
+ *  @ingroup EvtGenModels
+ * 
+ * @defgroup tests Testing and validation framework
+ *  @ingroup EvtGen
+ *
+ **/

@@ -1,0 +1,262 @@
+stages:
+  - checks
+  - build
+  - test
+
+variables:
+  LCG_VERSION: "LCG_106a"
+  GCC_VERSION: "gcc14"
+  CLANG_VERSION: "clang16"
+  LCG_COMPILER_OPT: "opt"
+  BUILD_TYPE: "Release"
+  BUILD_TESTS: "OFF"
+  BUILD_DOXYGEN: "OFF"
+  USE_HEPMC3: "ON"
+  USE_PYTHIA: "ON"
+  USE_PHOTOS: "ON"
+  USE_TAUOLA: "ON"
+  USE_SHERPA: "ON"
+  USE_SHERPA3: "ON"
+
+.x86_os_image:
+  variables:
+    LCG_OS: x86_64-el9
+  image: gitlab-registry.cern.ch/lhcb-docker/os-base/alma9-devel:latest
+  tags:
+    - k8s-cvmfs
+
+.arm_os_image:
+  variables:
+    LCG_OS: aarch64-el9
+    LCG_VERSION: "LCG_108a"
+    GCC_VERSION: "gcc13"
+    USE_TAUOLA: "OFF"
+  image: gitlab-registry.cern.ch/lhcb-docker/os-base/alma9-devel-aarch64:latest
+  tags:
+    - k8s-arm
+
+.legacy_os_image:
+  variables:
+    LCG_OS: x86_64-centos7
+    LCG_VERSION: "LCG_103"
+    GCC_VERSION: "gcc12"
+    CLANG_VERSION: "clang12"
+    USE_SHERPA3: "OFF"
+  image: gitlab-registry.cern.ch/lhcb-docker/os-base/centos7-devel:latest
+  tags:
+    - k8s-cvmfs
+
+.lcg_setup:
+  before_script:
+    - set +e && source /cvmfs/sft.cern.ch/lcg/views/setupViews.sh $LCG_VERSION $LCG_OS-$LCG_COMPILER-$LCG_COMPILER_OPT; set -e
+
+.check_template:
+  stage: checks
+  variables:
+    LCG_COMPILER: "$CLANG_VERSION"
+  extends:
+    - .x86_os_image
+    - .lcg_setup
+
+check_formatting:
+  extends:
+    - .check_template
+  script:
+    - source applyFormatting.sh
+    - git status --porcelain | grep '^ M' || exit 0
+    - echo "The above files do not comply with formatting requirements"
+    - exit 1
+
+check_test_json_files:
+  extends:
+    - .check_template
+  script:
+    - cd test
+    - python checkJsonFiles.py
+
+check_member_varnames:
+  extends:
+    - .check_template
+  script:
+    - mkdir build && cd build
+    - cmake -DEVTGEN_HEPMC3:BOOL=ON -DEVTGEN_PYTHIA:BOOL=ON -DEVTGEN_PHOTOS:BOOL=ON -DEVTGEN_TAUOLA:BOOL=ON -DEVTGEN_SHERPA:BOOL=ON -DEVTGEN_BUILD_TESTS:BOOL=OFF -DEVTGEN_BUILD_DOXYGEN:BOOL=ON $CI_PROJECT_DIR
+    - cmake --build . --target doc
+    - |
+      if [ -s doxygen/doxygen_warnings_errors.log ]; then
+        echo "Warnings or errors in Doxygen build:"
+        cat doxygen/doxygen_warnings_errors.log
+        exit 1
+      else
+        echo "Doxygen build completed successfully"
+      fi
+    - curl -o renameMemberVars.py "https://gitlab.cern.ch/evtgen/utilities/raw/master/RenameMemberVars/renameMemberVars.py?inline=false"
+    - python renameMemberVars.py check $CI_PROJECT_DIR doxygen/html
+
+.build_template:
+  stage: build
+  extends:
+    - .lcg_setup
+  script:
+    - mkdir install
+    - mkdir build && cd build
+    - cmake -DCMAKE_BUILD_TYPE:STRING=$BUILD_TYPE -DCMAKE_INSTALL_PREFIX:PATH=$CI_PROJECT_DIR/install -DEVTGEN_HEPMC3:BOOL=$USE_HEPMC3 -DEVTGEN_PYTHIA:BOOL=$USE_PYTHIA -DEVTGEN_PHOTOS:BOOL=$USE_PHOTOS -DEVTGEN_TAUOLA:BOOL=$USE_TAUOLA -DEVTGEN_SHERPA:BOOL=$USE_SHERPA -DEVTGEN_SHERPA3:BOOL=$USE_SHERPA3 -DEVTGEN_BUILD_TESTS:BOOL=$BUILD_TESTS -DEVTGEN_BUILD_VALIDATIONS:BOOL=$BUILD_TESTS -DEVTGEN_BUILD_DOXYGEN:BOOL=$BUILD_DOXYGEN $CI_PROJECT_DIR
+    - cmake --build .
+    - cmake --build . --target install
+
+.build_artifacts_template:
+  variables:
+    LCG_COMPILER_OPT: "dbg"
+    BUILD_TYPE: "Debug"
+    BUILD_TESTS: "ON"
+  after_script:
+    - cd install/share/EvtGen/test
+    - ./makeModelsJson $CI_PROJECT_DIR > Models.json
+    - ./makeSrcDepsJson $CI_PROJECT_DIR $CI_PROJECT_DIR/build > SrcDeps.json
+  artifacts:
+    paths:
+      - install
+    expire_in: 1 day
+    when: always
+
+build_legacy_clang_opt:
+  variables:
+    LCG_COMPILER: "$CLANG_VERSION"
+  extends:
+    - .legacy_os_image
+    - .build_template
+
+build_legacy_gcc_opt:
+  variables:
+    LCG_COMPILER: "$GCC_VERSION"
+  extends:
+    - .legacy_os_image
+    - .build_template
+
+build_hepmc2_legacy_gcc_opt:
+  variables:
+    LCG_VERSION: "LCG_103_LHCB_7"
+    LCG_COMPILER: "$GCC_VERSION"
+    USE_HEPMC3: "OFF"
+    USE_SHERPA: "OFF"
+  extends:
+    - .legacy_os_image
+    - .build_template
+
+build_x86_clang_opt:
+  variables:
+    LCG_COMPILER: "$CLANG_VERSION"
+  extends:
+    - .x86_os_image
+    - .build_template
+
+build_x86_gcc_opt:
+  variables:
+    LCG_COMPILER: "$GCC_VERSION"
+  extends:
+    - .x86_os_image
+    - .build_template
+
+build_x86_gcc_dbg:
+  variables:
+    LCG_COMPILER: "$GCC_VERSION"
+  extends:
+    - .x86_os_image
+    - .build_template
+    - .build_artifacts_template
+
+build_arm_gcc_dbg:
+  variables:
+    LCG_COMPILER: "$GCC_VERSION"
+  extends:
+    - .arm_os_image
+    - .build_template
+    - .build_artifacts_template
+
+.test_template:
+  stage: test
+  variables:
+    LCG_COMPILER: "$GCC_VERSION"
+    LCG_COMPILER_OPT: "dbg"
+  extends:
+    - .lcg_setup
+  script:
+    - cd install/share/EvtGen/test
+    - test ${#CHANGED_FILES} -eq 0 && echo "No files have changed, no need to run tests" && exit 0
+    - ./runTests.py Models.json SrcDeps.json $CHANGED_FILES
+  artifacts:
+    paths:
+      - install/share/EvtGen/test
+    expire_in: 1 day
+    when: always
+
+.test_x86_template:
+  extends:
+    - .x86_os_image
+    - .test_template
+  needs:
+    - job: build_x86_gcc_dbg
+      artifacts: true
+
+.test_arm_template:
+  extends:
+    - .arm_os_image
+    - .test_template
+  needs:
+    - job: build_arm_gcc_dbg
+      artifacts: true
+
+.test_on_push_to_master_template:
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "push" && $CI_COMMIT_BRANCH == "master"'
+  before_script:
+    - !reference [.lcg_setup, before_script]
+    - CHANGED_FILES=`git diff --name-only $CI_COMMIT_BEFORE_SHA $CI_COMMIT_SHA`
+
+.test_on_push_to_branch_template:
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "push" && $CI_COMMIT_BRANCH != "master"'
+  before_script:
+    - !reference [.lcg_setup, before_script]
+    - CHANGED_FILES=`git diff --name-only origin/master...$CI_COMMIT_SHA`
+
+.test_on_schedule_template:
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "schedule" && $CI_COMMIT_BRANCH == "master"'
+  before_script:
+    - !reference [.lcg_setup, before_script]
+    - CHANGED_FILES=`git tag --list 'R[[:digit:]][[:digit:]]-[[:digit:]][[:digit:]]-[[:digit:]][[:digit:]]' | tail -n 1 | xargs -I{} git diff --name-only {} $CI_COMMIT_SHA`
+
+# TODO - need to copy in the appropriate files to act as references for this run
+#        and save the resulting files for possible future use as references
+#      - where to store the reference files? CI cache? EOS?
+#      - need to add a test case for merge requests
+
+test_x86_on_push_to_master:
+  extends:
+    - .test_x86_template
+    - .test_on_push_to_master_template
+
+test_x86_on_push_to_branch:
+  extends:
+    - .test_x86_template
+    - .test_on_push_to_branch_template
+
+test_x86_on_schedule:
+  extends:
+    - .test_x86_template
+    - .test_on_schedule_template
+
+test_arm_on_push_to_master:
+  extends:
+    - .test_arm_template
+    - .test_on_push_to_master_template
+
+test_arm_on_push_to_branch:
+  extends:
+    - .test_arm_template
+    - .test_on_push_to_branch_template
+
+test_arm_on_schedule:
+  extends:
+    - .test_arm_template
+    - .test_on_schedule_template

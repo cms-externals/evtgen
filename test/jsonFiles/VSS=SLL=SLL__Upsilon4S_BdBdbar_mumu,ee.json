@@ -1,0 +1,23 @@
+{
+    "parent" : "Upsilon(4S)",
+    "daughters" : ["B0", "anti-B0"],
+    "grand_daughters" : [["mu-", "mu+"], ["e+", "e-"]],
+    "models" : ["VSS", "SLL", "SLL"],
+    "parameters" : [[],[],[]],
+    "extras" : ["Define dm_incohMix_B0 0", "noFSR"],
+    "events" : 10000,
+    "histograms" : [
+        {"variable" : "prob", "title" : "Prob(VSS)",  "d1" : 0, "d2" : 0, "nbins" : 100, "xmin" : 0.0, "xmax" : 1.0},
+        {"variable" : "prob_daug1", "title" : "Prob(SLL B0)",  "d1" : 0, "d2" : 0, "nbins" : 100, "xmin" : 0.0, "xmax" : 1.0},
+        {"variable" : "prob_daug2", "title" : "Prob(SLL B0bar)",  "d1" : 0, "d2" : 0, "nbins" : 100, "xmin" : 0.0, "xmax" : 1.0},
+        {"variable" : "pLab_daug1", "title" : "pLab(#mu^{-})", "d1" : 1, "d2" : 0, "nbins" : 100, "xmin" : 0.0, "xmax" : 6.0},
+        {"variable" : "pLab_daug1", "title" : "pLab(#mu^{+})", "d1" : 2, "d2" : 0, "nbins" : 100, "xmin" : 0.0, "xmax" : 6.0},
+        {"variable" : "cosHel_daug1", "title" : "cosHel(#mu^{-})", "d1" : 1, "d2" : 2, "nbins" : 100, "xmin" : -1.0, "xmax" : 1.0},
+        {"variable" : "cosHel_daug1", "title" : "cosHel(#mu^{+})", "d1" : 2, "d2" : 1, "nbins" : 100, "xmin" : -1.0, "xmax" : 1.0},
+        {"variable" : "pLab_daug2", "title" : "pLab(e^{+})", "d1" : 1, "d2" : 0, "nbins" : 100, "xmin" : 0.0, "xmax" : 6.0},
+        {"variable" : "pLab_daug2", "title" : "pLab(e^{-})", "d1" : 2, "d2" : 0, "nbins" : 100, "xmin" : 0.0, "xmax" : 6.0},
+        {"variable" : "cosHel_daug2", "title" : "cosHel(e^{+})", "d1" : 1, "d2" : 2, "nbins" : 100, "xmin" : -1.0, "xmax" : 1.0},
+        {"variable" : "cosHel_daug2", "title" : "cosHel(e^{-})", "d1" : 2, "d2" : 1, "nbins" : 100, "xmin" : -1.0, "xmax" : 1.0}
+    ],
+    "outfile" : "VSS=SLL=SLL__Upsilon4S_BdBdbar_mumu,ee.root"
+}

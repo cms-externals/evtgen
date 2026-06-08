@@ -1,0 +1,16 @@
+{
+    "parent" : "B0",
+    "daughters" : ["K+", "pi-"],
+    "models" : ["SSD_DirectCP"],
+    "parameters" : [["-0.083"]],
+    "do_conjugate_decay" : [ true ],
+    "extras" : ["noFSR"],
+    "events" : 10000,
+    "histograms" : [
+	{"variable" : "id", "title" : "StdHep ID", "d1" : 0, "d2" : 0, "nbins" : 2, "xmin" : -600.0, "xmax" : 600.0},
+	{"variable" : "p", "title" : "K Mtm",  "d1" : 1, "d2" : 0, "nbins" : 100, "xmin" : 2.0, "xmax" : 3.0},
+	{"variable" : "p", "title" : "pi Mtm",  "d1" : 2, "d2" : 0, "nbins" : 100, "xmin" : 2.0, "xmax" : 3.0},
+	{"variable" : "prob", "title" : "Prob",  "d1" : 0, "d2" : 0, "nbins" : 100, "xmin" : 0.0, "xmax" : 2.0}
+    ],
+    "outfile" : "SSD_DirectCP__Bd_K+pi-.root"
+}

@@ -1,0 +1,18 @@
+{
+    "parent" : "anti-B0",
+    "daughters" : ["tau-", "mu+"],
+    "grand_daughters" : [["pi-", "nu_tau"], []],
+    "models" : ["SLL", "TAUSCALARNU", ""],
+    "parameters" : [[], [], []],
+    "extras" : ["Define dm_incohMix_B0 0", "noFSR"],
+    "events" : 10000,
+    "histograms" : [
+	{"variable" : "prob", "title" : "Prob(SLL)",  "d1" : 0, "d2" : 0, "nbins" : 100, "xmin" : 0.0, "xmax" : 1.0},
+	{"variable" : "prob_daug1", "title" : "Prob(TAUSCALARNU)",  "d1" : 0, "d2" : 0, "nbins" : 100, "xmin" : 0.0, "xmax" : 1.0},
+        {"variable" : "cosHelDiTau", "title" : "cosHelTau(#pi^{-})", "d1" : 1, "d2" : 1, "nbins" : 100, "xmin" : -1.0, "xmax" : 1.0},
+        {"variable" : "cosHelDiTau", "title" : "cosHelTau(#nu)", "d1" : 1, "d2" : 2, "nbins" : 100, "xmin" : -1.0, "xmax" : 1.0},
+	{"variable" : "cosHel_daug1", "title" : "cosHel(#pi^{-})", "d1" : 1, "d2" : 2, "nbins" : 100, "xmin" : -1.0, "xmax" : 1.0},
+	{"variable" : "cosHel_daug1", "title" : "cosHel(#nu)", "d1" : 2, "d2" : 1, "nbins" : 100, "xmin" : -1.0, "xmax" : 1.0}
+    ],
+    "outfile" : "SLL=TAUSCALARNU__Bdbar_taummup_pinu.root"
+}

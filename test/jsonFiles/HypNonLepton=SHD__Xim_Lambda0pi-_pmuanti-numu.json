@@ -1,0 +1,31 @@
+{
+    "parent" : "Xi-",
+    "daughters" : ["Lambda0", "pi-"],
+    "grand_daughters" : [["p+", "mu-", "anti-nu_mu"], []],
+    "models" : ["HypNonLepton","SHD",""],
+    "parameters" : [["-0.385", "-1.5"],[],[]],
+    "do_conjugate_decay" : [true,true,false],
+    "extras" : ["noFSR"],
+    "events" : 10000,
+    "histograms" : [
+        {"variable" : "prob", "title" : "Prob(#Xi^{-})",  "d1" : 0, "d2" : 0, "nbins" : 100, "xmin" : 0.0, "xmax" : 2.0},
+        {"variable" : "prob_daug1", "title" : "Prob(#Lambda^{0})",  "d1" : 0, "d2" : 0, "nbins" : 100, "xmin" : 0.0, "xmax" : 1.2},
+        {"variable" : "id", "title" : "StdHep ID(parent)",  "d1" : 0, "d2" : 0, "nbins" : 2, "xmin" : -3312.5, "xmax" : 3312.5},
+        {"variable" : "id", "title" : "StdHep ID(#Lambda^{0})",  "d1" : 1, "d2" : 0, "nbins" : 2, "xmin" : -3122.5, "xmax" : 3122.5},
+        {"variable" : "id", "title" : "StdHep ID(#pi^{-})",  "d1" : 2, "d2" : 0, "nbins" : 2, "xmin" : -211.5, "xmax" : 211.5},
+        {"variable" : "id_daug1", "title" : "StdHep ID(p)",  "d1" : 1, "d2" : 0, "nbins" : 2, "xmin" : -2212.5, "xmax" : 2212.5},
+        {"variable" : "id_daug1", "title" : "StdHep ID(#mu)",  "d1" : 2, "d2" : 0, "nbins" : 2, "xmin" : -13.5, "xmax" : 13.5},
+        {"variable" : "id_daug1", "title" : "StdHep ID(#nu_{#mu})",  "d1" : 3, "d2" : 0, "nbins" : 2, "xmin" : -14.5, "xmax" : 14.5},
+        {"variable" : "p", "title" : "p(#Lambda^{0})", "d1" : 1, "d2" : 0, "nbins" : 100, "xmin" : 0.0, "xmax" : 0.25},
+        {"variable" : "pSumSq_daug1", "title" : "qSq(#mu #nu_{#mu})", "d1" : 2, "d2" : 3, "nbins" : 100, "xmin" : 0.01, "xmax" : 0.0475},
+        {"variable" : "p_daug1", "title" : "p(p)", "d1" : 1, "d2" : 0, "nbins" : 100, "xmin" : 0.0, "xmax" : 0.3},
+        {"variable" : "p_daug1", "title" : "p(#mu)", "d1" : 2, "d2" : 0, "nbins" : 100, "xmin" : 0.0, "xmax" : 0.3},
+        {"variable" : "p_daug1", "title" : "p(#nu_{#mu})", "d1" : 3, "d2" : 0, "nbins" : 100, "xmin" : 0.0, "xmax" : 0.15},
+        {"variable" : "cosTheta_daug1", "title" : "cosTheta(p)", "d1" : 1, "d2" : 0, "nbins" : 100, "xmin" : -1.0, "xmax" : 1.0},
+        {"variable" : "cosTheta_daug1", "title" : "cosTheta(#mu)", "d1" : 2, "d2" : 0, "nbins" : 100, "xmin" : -1.0, "xmax" : 1.0},
+        {"variable" : "cosTheta_daug1", "title" : "cosTheta(#nu_{#mu})", "d1" : 3, "d2" : 0, "nbins" : 100, "xmin" : -1.0, "xmax" : 1.0},
+        {"variable" : "cosHel_daug1", "title" : "cosHel(#mu,#nu_{#mu})", "d1" : 3, "d2" : 2, "nbins" : 100, "xmin" : -1.0, "xmax" : 1.0},
+        {"variable" : "mass_daug1", "title" : "M_munu", "d1" : 2, "d2" : 3, "nbins" : 100, "xmin" : 0.10, "xmax" : 0.20}
+    ],
+    "outfile" : "HypNonLepton=SHD__Xim_Lambda0pi-_pmuanti-numu.root"
+}

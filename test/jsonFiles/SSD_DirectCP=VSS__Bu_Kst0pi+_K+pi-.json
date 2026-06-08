@@ -1,0 +1,19 @@
+{
+    "parent" : "B+",
+    "daughters" : ["K*0", "pi+"],
+    "grand_daughters" : [["K+", "pi-"], []],
+    "models" : ["SSD_DirectCP", "VSS", ""],
+    "parameters" : [["0.032"], [], []],
+    "do_conjugate_decay" : [ true, true, false ],
+    "extras" : ["noFSR"],
+    "events" : 10000,
+    "histograms" : [
+	{"variable" : "id", "title" : "StdHep ID", "d1" : 0, "d2" : 0, "nbins" : 2, "xmin" : -600.0, "xmax" : 600.0},
+	{"variable" : "p", "title" : "Kst Mtm",  "d1" : 1, "d2" : 0, "nbins" : 100, "xmin" : 2.0, "xmax" : 3.0},
+	{"variable" : "p", "title" : "pi Mtm",  "d1" : 2, "d2" : 0, "nbins" : 100, "xmin" : 2.0, "xmax" : 3.0},
+	{"variable" : "mass", "title" : "Kst Mass",  "d1" : 1, "d2" : 0, "nbins" : 100, "xmin" : 0.5, "xmax" : 1.5},
+	{"variable" : "cosHel", "title" : "Kst Helicity Angle",  "d1" : 1, "d2" : 0, "nbins" : 100, "xmin" : -1.0, "xmax" : 1.0},
+	{"variable" : "prob", "title" : "Prob",  "d1" : 0, "d2" : 0, "nbins" : 100, "xmin" : 0.0, "xmax" : 2.0}
+    ],
+    "outfile" : "SSD_DirectCP=VSS__Bu_Kst0pi+_K+pi-.root"
+}

@@ -1,0 +1,18 @@
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v4.6.0
+    hooks:
+      - id: trailing-whitespace
+        types: [markdown]
+      - id: end-of-file-fixer
+        files: \.(cpp|hh|cc|C)$
+      - id: check-merge-conflict
+      - id: check-json
+
+  - repo: https://github.com/pre-commit/mirrors-clang-format
+    rev: v16.0.6
+    hooks:
+      - id: clang-format
+        # Match extensions used in applyFormatting.sh
+        files: \.(cpp|hh|cc|C)$
+        types_or: [c++, c]
